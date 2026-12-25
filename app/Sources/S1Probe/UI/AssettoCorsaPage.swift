@@ -227,8 +227,8 @@ final class AssettoCorsaStore: ObservableObject {
             return refused
         }
         guard let o = s.online else { return (true, nil) }
-        let server: String = o.name.isEmpty ? "\(o.ip):\(o.tcpPort)" : o.name
-        return (true, "Joining " + server + " with " + s.car + ".")
+        let joined: String = o.name.isEmpty ? "\(o.ip):\(o.tcpPort)" : o.name
+        return (true, "Joining " + joined + " with " + s.car + ".")
     }
 }
 
