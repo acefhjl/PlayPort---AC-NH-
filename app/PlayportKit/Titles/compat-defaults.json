@@ -11,7 +11,8 @@
     "app-244210": {
       "executable": "acs.exe",
       "controls": "gamepad",
-      "reason": "Steam starts this game's launcher, a .NET program that does not run here, so Play starts the game itself, acs.exe, with the car, track or server chosen in Game options, and its on-screen controls start as a gamepad."
+      "settings": {"runtime": "env.WINEDLLOVERRIDES=windows.gaming.input=d;dwrite=n,b"},
+      "reason": "Steam starts this game's launcher, a .NET program that does not run here, so Play starts the game itself, acs.exe, with the car, track or server chosen in Game options, and its on-screen controls start as a gamepad. Custom Shaders Patch's dwrite.dll in the game's folder is loaded when it is installed."
     },
     "app-292030": {
       "settings": {"runtime": "short-reserve-mb=6144"},

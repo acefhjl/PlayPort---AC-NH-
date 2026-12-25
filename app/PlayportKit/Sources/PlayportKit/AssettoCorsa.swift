@@ -17,8 +17,11 @@
 // refresh, controls.ini on an Xbox pad (Playport's controllers reach games through XInput) and
 // assists.ini with a pad's helpers on. A file already there is the player's or the game's, and stays.
 //
-// Custom Shaders Patch is the dwrite.dll it puts in the game's folder, which the game finds there
-// before the system's. AssettoCorsaMods installs it, cars and tracks into the game's folder.
+// Custom Shaders Patch is the dwrite.dll it puts in the game's folder. Wine takes its own dwrite
+// over one there unless told otherwise, so the title's compatibility default sets
+// WINEDLLOVERRIDES dwrite=n,b (and keeps HostIO's windows.gaming.input=d, which it replaces);
+// without the patch installed, that falls back to Wine's. AssettoCorsaMods installs it, cars and
+// tracks into the game's folder.
 
 import Foundation
 import SteamClientKit   // InstallFS, WindowsName (ContentKit)
