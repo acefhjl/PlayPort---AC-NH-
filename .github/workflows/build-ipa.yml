@@ -18,6 +18,8 @@ name: build-ipa
 on:
   push:
     branches: [assetto-corsa]
+  pull_request:
+    branches: [assetto-corsa]
   workflow_dispatch:
 
 permissions:
@@ -158,6 +160,10 @@ jobs:
         run: gh cache delete "$KEY" --repo "$GITHUB_REPOSITORY" || true
       - name: Install the Darwin SDK
         run: .github/ci/install-sdk.sh sdk-cache/darwin.xtoolsdk.tar.zst
+      # A Swift error in the app fails here in minutes, not after the native build's hours.
+      - name: Compile the app's Swift for iOS
+        timeout-minutes: 45
+        run: .github/ci/typecheck-app.sh
       # The native stages (Wine, FEX, DXMT, Mesa, DXVK, vkd3d-proton, the Steam API, idevice) as
       # the app stage reads them, kept from the last run that built them from these inputs with
       # these compilers (.github/ci/staged.sh): a run that changes only the app builds the app alone.

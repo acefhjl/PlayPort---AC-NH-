@@ -29,5 +29,7 @@ sdk=$(dirname "$toolset")
 for p in iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk; do
     test -d "$sdk/Developer/Platforms/$p" || { echo "::error::no $p under $sdk"; exit 1; }
 done
+# The macOS job packages Apple's own clang headers; the runner's Swift needs its own.
+DARWIN_SDK=$sdk "$(dirname "$0")/../../build/swift-headers.sh"
 echo "DARWIN_SDK=$sdk" >> "$GITHUB_ENV"
 echo "DARWIN_SDK=$sdk"
