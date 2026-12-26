@@ -40,6 +40,9 @@ final class AssettoCorsaTests: XCTestCase {
         let table = try CompatDefaults.load(directory: CompatDefaultsTests.shipped)
         let entry = try XCTUnwrap(table.entry(for: AssettoCorsa.titleID))
         XCTAssertEqual(entry.executable, "acs.exe")
+        // Custom Shaders Patch loads from the game's folder, and XInput stays the pad's way in.
+        XCTAssertEqual(LaunchSettings.runtimeKeys(entry.settings.runtime),
+                       ["env.WINEDLLOVERRIDES": "windows.gaming.input=d;dwrite=n,b"])
         XCTAssertEqual(entry.controls, .gamepad)
         XCTAssertEqual(table.executables[AssettoCorsa.titleID], "acs.exe")
         XCTAssertNil(table.entry(for: "epic-Buffalo")?.executable)

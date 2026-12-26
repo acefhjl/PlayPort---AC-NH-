@@ -466,8 +466,10 @@ def workstation_path_checks(app):
     """This machine's home and repository, which the build maps out of every binary
     (build/ld64/swift-build, build/stages/unix.sh, wine-pe.sh, fex.sh, dxmt-*.sh).
     Prebuilt parts carry their own CI runners' home paths (StikJIT, llvm-mingw's
-    libc++abi): not ours, not checked."""
-    paths = [os.fsencode(str(p)) + b"/" for p in (Path.home(), REPO) if str(p) not in ("/", "")]
+    libc++abi): not ours, not checked. A GitHub-hosted runner's home is that same
+    /home/runner, no one's own, so there only the repository's path is looked for."""
+    hosted = os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
+    paths = [os.fsencode(str(p)) + b"/" for p in ((REPO,) if hosted else (Path.home(), REPO)) if str(p) not in ("/", "")]
     paths = [w for w in paths if not any(w != v and w.startswith(v) for v in paths)]   # the repo is usually in $HOME
     found = {}
     for p in sorted(app.rglob("*")):
